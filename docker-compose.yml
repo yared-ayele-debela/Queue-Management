@@ -1,0 +1,64 @@
+services:
+  php:
+    build:
+      context: ./docker/php
+    working_dir: /var/www/html
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    command: >
+      sh -c "[ -d vendor ] || composer install --no-interaction;
+             php artisan serve --host=0.0.0.0 --port=8000"
+
+  reverb:
+    build:
+      context: ./docker/php
+    working_dir: /var/www/html
+    ports:
+      - "${REVERB_PORT:-8080}:8080"
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    command: >
+      sh -c "[ -d vendor ] || composer install --no-interaction;
+             php artisan reverb:start --host=0.0.0.0 --port=8080"
+
+  worker:
+    build:
+      context: ./docker/php
+    working_dir: /var/www/html
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    command: >
+      sh -c "[ -d vendor ] || composer install --no-interaction;
+             php artisan queue:work --tries=3 --sleep=3"
+
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    environment:
+      MYSQL_DATABASE: virtual_queue
+      MYSQL_USER: vq_user
+      MYSQL_PASSWORD: vq_password
+      MYSQL_ROOT_PASSWORD: root_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  mysql_data:
