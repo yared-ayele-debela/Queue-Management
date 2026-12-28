@@ -20,24 +20,26 @@
 
 ## App Screenshots
 
-### Customer Experience (No Account Required)
+### Staff Dashboard & Queue Management
 
-| Home & QR Entry | Shop Check-In | Live Ticket — Waiting | Live Ticket — Called |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/01-home.png" alt="Home screen" width="210" /> | <img src="docs/screenshots/02-shop-join.png" alt="Shop check-in screen" width="210" /> | <img src="docs/screenshots/03-ticket-waiting.png" alt="Ticket waiting screen" width="210" /> | <img src="docs/screenshots/04-ticket-called.png" alt="Ticket called screen" width="210" /> |
-| Golden header with single **Scan QR code** action and manual shop slug lookup. | Business-type header, live queue wait counts, service picker, and daily code check. | Real-time position, people ahead, wait estimate, and self-cancel. | Highlighted golden ticket card with turn alert banner, chime, haptics, and hold window. |
+| Live Queues | Manage Queues | Manage Services |
+| :---: | :---: | :---: |
+| <img src="docs/real_photos/dashboard-live.png" alt="Live queues dashboard" width="240" /> | <img src="docs/real_photos/dashboard-queues.png" alt="Manage queues tab" width="240" /> | <img src="docs/real_photos/dashboard-services.png" alt="Manage services tab" width="240" /> |
+| Golden header, 42pt daily code card, pill tabs, charcoal panel, and stat rings. | Create, rename, pause, activate, or delete queues on the fly. | Manage services and average durations that power live wait estimates. |
 
-### Staff & Owner Experience
+### Staff Tools & Shop Configuration
 
-| Staff Sign In | 4-Step Shop Onboarding | Live Dashboard (Light) | Live Dashboard (Dark) |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/05-staff-login.png" alt="Staff sign in screen" width="210" /> | <img src="docs/screenshots/06-staff-onboarding.png" alt="Shop onboarding screen" width="210" /> | <img src="docs/screenshots/07-staff-dashboard.png" alt="Staff dashboard light mode" width="210" /> | <img src="docs/screenshots/08-staff-dashboard-dark.png" alt="Staff dashboard dark mode" width="210" /> |
-| Centered form with inline validation and Sanctum token persistence. | Industry presets, consistent step progress, and fixed bottom primary action. | Golden header, 42pt daily code card, pill tabs, charcoal panel, and stat rings. | Matching dark theme preserving WCAG AA contrast and golden action cues. |
+| Printable QR Poster | Shop Settings | Add Walk-in Customer |
+| :---: | :---: | :---: |
+| <img src="docs/real_photos/qr-poster.png" alt="QR poster screen" width="240" /> | <img src="docs/real_photos/shop-settings.png" alt="Shop settings sheet" width="240" /> | <img src="docs/real_photos/add-walk-in.png" alt="Add walk-in sheet" width="240" /> |
+| Compact controls above an always-light PNG poster with black QR on white. | Grouped, keyboard-safe sheet with helper text and fixed Save bar. | Quickly add walk-in customers with optional service, phone, party size, and notes. |
 
-| Printable QR Poster | Shop Settings Sheet |
-| :---: | :---: |
-| <img src="docs/screenshots/09-staff-qr-poster.png" alt="QR poster screen" width="210" /> | <img src="docs/screenshots/10-shop-settings.png" alt="Shop settings bottom sheet" width="210" /> |
-| Compact controls above an always-light print/PNG poster with black QR on white. | Grouped, keyboard-safe bottom sheet with helper text and a fixed Save bar. |
+### Onboarding, Sign In & Customer QR Scanner
+
+| Staff Sign In | 4-Step Shop Onboarding | Customer QR Scanner |
+| :---: | :---: | :---: |
+| <img src="docs/real_photos/staff-sign-in.png" alt="Staff sign in screen" width="240" /> | <img src="docs/real_photos/shop-onboarding.png" alt="Shop onboarding screen" width="240" /> | <img src="docs/real_photos/qr-scanner.png" alt="QR scanner screen" width="240" /> |
+| Centered form with inline validation and Sanctum session persistence. | Business-type presets, consistent step progress, and fixed bottom action. | Camera viewfinder with torch/flip controls and manual shop-code fallback. |
 
 ---
 
@@ -73,7 +75,7 @@ flowchart LR
 ├── backend/              # Laravel 11 REST API, Sanctum auth, Reverb, queue jobs & tests
 ├── mobile/               # Flutter app (Android, iOS, Web), Manrope fonts & platform icons
 ├── docker/               # PHP container Dockerfile
-├── docs/screenshots/     # High-DPI rendered app screenshots
+├── docs/real_photos/     # Real app screenshots showcased in README
 └── docker-compose.yml    # Local php, reverb, worker, and mysql services
 ```
 
