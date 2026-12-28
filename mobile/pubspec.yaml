@@ -1,0 +1,55 @@
+name: virtual_queue_mobile
+description: "Virtual Queue — cross-platform Flutter app for customers and staff (Android, iOS, Web)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.8.1
+  dio: ^5.8.0
+  web_socket_channel: ^3.0.3
+  flutter_secure_storage: ^9.2.4
+  shared_preferences: ^2.5.3
+  uuid: ^4.5.1
+  mobile_scanner: ^6.0.10
+  qr_flutter: ^4.1.0
+  flutter_local_notifications: ^18.0.1
+  audioplayers: ^6.4.0
+  geolocator: ^13.0.4
+  share_plus: ^10.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+  mocktail: ^1.0.4
+  stream_channel: ^2.1.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sounds/
+    - assets/images/
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Manrope-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Manrope-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope-ExtraBold.ttf
+          weight: 800
